@@ -12,7 +12,7 @@ env:
 jobs:
   macos:
     name: macOS
-    runs-on: macos-latest
+    runs-on: macos-15
     strategy:
       fail-fast: false
       matrix:
@@ -22,7 +22,7 @@ jobs:
     env:
       CODESIGN_IDENT: '-'
       CODESIGN_IDENT_INSTALLER: ''
-      MACOSX_DEPLOYMENT_TARGET: '10.15'  
+      MACOSX_DEPLOYMENT_TARGET: '10.15'
     defaults:
       run:
         shell: zsh {0}
@@ -39,7 +39,6 @@ jobs:
           repository: 'obsproject/obs-studio'
           path: obs-studio
           fetch-depth: 0
-          submodules: recursive
 
       - name: Setup Environment
         id: setup
@@ -73,7 +72,6 @@ jobs:
           }
           print '::endgroup::'
 
-          print "ccacheDate=$(date +"%Y-%m-%d")" >> $GITHUB_OUTPUT
           print "commitHash=${"$(git rev-parse HEAD)"[0,9]}" >> $GITHUB_OUTPUT
 
       - name: Check for GitHub Labels
@@ -147,7 +145,7 @@ jobs:
           path: plugins/${{ env.PLUGIN_NAME }}
       - name: Add plugin to obs cmake
         shell: bash
-        run: echo "add_subdirectory(${{ env.PLUGIN_NAME }})" >> plugins/CMakeLists.txt
+        run: echo "add_subdirectory(${{ env.PLUGIN_NAME }})" > plugins/CMakeLists.txt
       - name: Fetch Git Tags
         run: git fetch --prune --tags --unshallow
       - name: 'Install dependencies'
@@ -180,7 +178,7 @@ jobs:
     name: 'Windows Build'
     runs-on: [windows-2022]
     strategy:
-      fail-fast: true
+      fail-fast: false
       matrix:
         target: [x64, x86]
         include:
