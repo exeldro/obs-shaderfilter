@@ -111,7 +111,7 @@ handle these variables being missing, but the shader may malfunction.)
 * **`ViewProj`** (`float4x4`)&mdash;The view/projection matrix. (Standard for all OBS filters.)
 * **`image`** (`texture2d`)&mdash;The image to which the filter is being applied, either the original output of 
   the source or the output of the previous filter in the chain. (Standard for all OBS filters.)
-* **`prevous_image`** (`texture2d`)&mdash;The previous image to which the filter is being applied (2.5.0)
+* **`previous_image`** (`texture2d`)&mdash;The previous image to which the filter is being applied (2.5.0)
 * **`elapsed_time`** (`float`)&mdash;The time in seconds which has elapsed since the filter was created. Useful for 
   creating animations.
 * **`elapsed_time_start`** (`float`)&mdash;The time in seconds which has elapsed since the shader was loaded (2.4.0).
@@ -141,7 +141,7 @@ handle these variables being missing, but the shader may malfunction.)
 * **`uv_pixel_interval`** (`float2`)&mdash;This is the size in UV coordinates of an individual texel. You can use
   this to convert the UV coordinates of the pixel being processed to the coordinates of that texel in the source
   texture, or otherwise scale UV coordinate distances into texel distances.
-* **`prevous_output`** (`texture2d`)&mdash;The previous output of the filter (2.5.0)
+* **`previous_output`** (`texture2d`)&mdash;The previous output of the filter (2.5.0)
 * **`audio_peak`** (`float`)&mdash;The instantaneous maximum audio level (peak) from the selected audio source, normalized to 0.0-1.0.
   More reactive to sudden sounds like drums.
 * **`audio_magnitude`** (`float`)&mdash;The RMS (Root Mean Square) audio level from the selected audio source, normalized to 0.0-1.0.
